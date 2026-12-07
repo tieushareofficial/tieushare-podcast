@@ -387,7 +387,7 @@ def update_podcast_rss(feed_path, episode):
         ET.SubElement(channel, "title").text = PODCAST_TITLE
         ET.SubElement(channel, "link").text = PAGES_BASE_URL
         ET.SubElement(channel, "description").text = PODCAST_DESC
-        ET.SubElement(channel, "language").text = "en-us"
+        ET.SubElement(channel, "language").text = "vi"
         ET.SubElement(channel, f"{{{ATOM_NS}}}link", {
             "href": feed_url, "rel": "self", "type": "application/rss+xml"
         })
@@ -397,8 +397,8 @@ def update_podcast_rss(feed_path, episode):
         owner = ET.SubElement(channel, f"{{{ITUNES_NS}}}owner")
         ET.SubElement(owner, f"{{{ITUNES_NS}}}name").text = PODCAST_AUTHOR
         ET.SubElement(owner, f"{{{ITUNES_NS}}}email").text = PODCAST_EMAIL
-        cat = ET.SubElement(channel, f"{{{ITUNES_NS}}}category", {"text": "Society & Culture"})
-        ET.SubElement(cat, f"{{{ITUNES_NS}}}category", {"text": "Places & Travel"})
+        cat = ET.SubElement(channel, f"{{{ITUNES_NS}}}category", {"text": "Technology"})
+        ET.SubElement(cat, f"{{{ITUNES_NS}}}category", {"text": "Tech News"})
         tree = ET.ElementTree(rss)
 
     for old_item in list(channel.findall("item")):
@@ -433,7 +433,7 @@ def main():
     payload = json.loads(os.environ["PAYLOAD_JSON"])
     try:
         post_id = str(payload.get("post_id") or payload.get("row"))
-        title = html.unescape(str(payload.get("title", "Audio Travel Guide")).strip())
+        title = html.unescape(str(payload.get("title", "Tiểu Share Podcast")).strip())
         post_url = str(payload.get("url", "")).strip()
         description = html.unescape(str(payload.get("description", "")).strip() or title)
         full_content = str(payload.get("full_content", "")).strip()
@@ -466,9 +466,9 @@ def main():
         audio_url = upload_mp3_to_github_release(local_mp3_path, mp3_filename)
 
         preview_text = " ".join(text for _, text in blocks[:8])[:2500]
-        show_notes = description if len(description) >= 600 else f"{description}\n\nHighlights in this episode:\n{preview_text}"
+        show_notes = description if len(description) >= 600 else f"{description}\n\nNội dung chính trong tập này:\n{preview_text}"
         if post_url and post_url not in show_notes:
-            show_notes = f"{show_notes}\n\nRead full article: {post_url}".strip()
+            show_notes = f"{show_notes}\n\nĐọc bài viết đầy đủ tại: {post_url}".strip()
         show_notes = show_notes[:3800]
 
         update_podcast_rss("feed.xml", {
