@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>Tiểu Share | Podcast Công Nghệ &amp; Kiến Thức</title>
+    <link>https://tieushareofficial.github.io/tieushare-podcast</link>
+    <description>Podcast chia sẻ kiến thức về Facebook, TikTok, Instagram.</description>
+    <language>en-us</language>
+    <atom:link href="https://tieushareofficial.github.io/tieushare-podcast/feed.xml" rel="self" type="application/rss+xml" />
+    <itunes:author>Tiểu Share</itunes:author>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://tieushareofficial.github.io/tieushare-podcast/covers/channel-cover.jpg" />
+    <itunes:owner>
+      <itunes:name>Tiểu Share</itunes:name>
+      <itunes:email>tieushareofficial@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:category text="Society &amp; Culture">
+      <itunes:category text="Places &amp; Travel" />
+    </itunes:category>
+    <item>
+      <title>What is AI Memory? How does AI remember and store information?</title>
+      <link>https://www.tieushare.com/2026/12/ai-memory-la-gi-cach-ai-ghi-nho-thong-tin.html</link>
+      <description>🎧 Welcome to the new episode of Little Share! Have you ever wondered why, when you return to chat the next day, AI still remembers your interests, work, or information you've shared?
+
+In this podcast episode, we'll explore AI Memory — a technology that helps artificial intelligence remember, store, and use information to deliver a more personalized user experience. 💡
+
+📌 Key topics in this episode:
+🔍 What is AI Memory? Understanding the digital notebook that helps AI avoid having to ask for information from scratch.
+
+✨ Differentiating between short-term and long-term memory in AI, and the limitations of the context window.
+
+💡 Learning how AI stores information externally and the RAG (Retrieval-Augmented Generation) method in data retrieval.
+
+🚀 The 5-step process of AI receiving, analyzing, storing, retrieving, and generating answers for users.
+
+🔗 Read the full article at:
+
+https://www.tieushare.com/2026/12/ai-memory-la-gi-cach-ai-ghi-nho-thong-tin.html
+
+If you found this podcast helpful, don't forget to follow/subscribe, leave a review, and share it with your friends. Leave a comment below if you have any questions about AI technology!
+
+#TieuShare #AIMemory #ArtificialIntelligence #Technology #AITips #TechnologyKnowledge #TechnologySolutions</description>
+      <guid isPermaLink="false">tieushare-audio-4843468997020997985</guid>
+      <pubDate>Mon, 07 Dec 2026 11:32:42 +0000</pubDate>
+      <enclosure url="https://github.com/tieushareofficial/tieushare-podcast/releases/download/podcast-2026/4843468997020997985-what-is-ai-memory-how-does-ai-remember-and-store-information.mp3" length="452204" type="audio/mpeg" />
+      <itunes:duration>56</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://tieushareofficial.github.io/tieushare-podcast/covers/4843468997020997985-what-is-ai-memory-how-does-ai-remember-and-store-information.jpg" />
+    </item>
+  </channel>
+</rss>
