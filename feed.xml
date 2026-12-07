@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>Tiểu Share | Podcast Công Nghệ &amp; Kiến Thức</title>
+    <link>https://tieushareofficial.github.io/tieushare-podcast</link>
+    <description>Podcast chia sẻ kiến thức về Facebook, TikTok, Instagram.</description>
+    <language>vi</language>
+    <atom:link href="https://tieushareofficial.github.io/tieushare-podcast/feed.xml" rel="self" type="application/rss+xml" />
+    <itunes:author>Tiểu Share</itunes:author>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://tieushareofficial.github.io/tieushare-podcast/covers/channel-cover.jpg" />
+    <itunes:owner>
+      <itunes:name>Tiểu Share</itunes:name>
+      <itunes:email>tieushareofficial@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:category text="Technology">
+      <itunes:category text="Tech News" />
+    </itunes:category>
+    <item>
+      <title>AI Memory Là Gì? Cách AI Ghi Nhớ Và Lưu Trữ Thông Tin</title>
+      <link>https://www.tieushare.com/2026/12/ai-memory-la-gi-cach-ai-ghi-nho-thong-tin.html</link>
+      <description>🎧 Chào mừng bạn đến với tập mới của Tiểu Share! Bạn có bao giờ tự hỏi vì sao khi quay lại trò chuyện vào ngày hôm sau, AI vẫn nhớ rõ sở thích, công việc hoặc những thông tin bạn từng chia sẻ chưa? 
+
+Trong tập podcast này, chúng ta sẽ cùng khám phá về AI Memory (bộ nhớ AI) — công nghệ giúp trí tuệ nhân tạo ghi nhớ, lưu trữ và sử dụng thông tin để mang lại trải nghiệm cá nhân hóa hơn cho người dùng. 💡
+
+📌 Những nội dung chính có trong tập này:
+🔍 AI Memory là gì? Hiểu về cuốn sổ ghi chú kỹ thuật số giúp AI không phải hỏi lại thông tin từ đầu.
+✨ Phân biệt bộ nhớ ngắn hạn và bộ nhớ dài hạn của AI, cùng giới hạn của cửa sổ ngữ cảnh (Context Window).
+💡 Tìm hiểu cách AI lưu trữ thông tin bên ngoài và phương pháp RAG (Retrieval-Augmented Generation) trong việc truy xuất dữ liệu.
+🚀 Quy trình 5 bước AI tiếp nhận, phân tích, lưu trữ, truy xuất và tạo câu trả lời cho người dùng.
+
+🔗 Đọc bài viết đầy đủ tại:
+https://www.tieushare.com/2026/12/ai-memory-la-gi-cach-ai-ghi-nho-thong-tin.html
+
+Nếu bạn thấy tập podcast này hữu ích, đừng quên nhấn Follow/Subscribe, để lại đánh giá và chia sẻ cho bạn bè cùng biết nhé. Hãy để lại bình luận bên dưới nếu bạn có bất kỳ câu hỏi nào về công nghệ AI!
+
+#TieuShare #AIMemory #TriTueNhanTao #CongNghe #ThuThuatAI #KienThucCongNghe #GiaiPhapCongNghe</description>
+      <guid isPermaLink="false">tieushare-audio-4843468997020997985</guid>
+      <pubDate>Mon, 07 Dec 2026 12:28:40 +0000</pubDate>
+      <enclosure url="https://github.com/tieushareofficial/tieushare-podcast/releases/download/podcast-2026/4843468997020997985-ai-memory-la-gi-cach-ai-ghi-nho-va-luu-tru-thong-tin.mp3" length="500780" type="audio/mpeg" />
+      <itunes:duration>63</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://tieushareofficial.github.io/tieushare-podcast/covers/4843468997020997985-ai-memory-la-gi-cach-ai-ghi-nho-va-luu-tru-thong-tin.jpg" />
+    </item>
+  </channel>
+</rss>
