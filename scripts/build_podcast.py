@@ -28,7 +28,7 @@ PODCAST_AUTHOR = "Tiểu Share"
 PODCAST_EMAIL = "tieushareofficial@gmail.com"  # <-- Điền Gmail thật để nhận mã OTP từ YouTube/Spotify
 PODCAST_DESC = "Podcast chia sẻ kiến thức về Facebook, TikTok, Instagram."
 
-VOICE_NAME = "vi-VN-HoaiMyNeural"
+VOICE_NAME = "vi-VN-NamMinhNeural"
 MP3_BITRATE = "64k"
 COVER_SIZE = 1400
 FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
