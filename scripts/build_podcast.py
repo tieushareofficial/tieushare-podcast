@@ -275,10 +275,17 @@ TECH_PRONUNCIATION = {
 def prepare_text_for_vietnamese_tts(text):
     t = unicodedata.normalize("NFC", str(text or "")).strip()
     t = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", t)
+
+    # Bỏ re.IGNORECASE để KHÔNG làm hỏng các từ tiếng Việt như "ai"
     for pattern, repl in TECH_PRONUNCIATION.items():
-        t = re.sub(pattern, repl, t, flags=re.IGNORECASE)
+        t = re.sub(pattern, repl, t)
+
     t = re.sub(r"\s+[—–-]\s+", ", ", t)
     t = re.sub(r"\(([^)]+)\)", r", \1,", t)
+    # Xóa dấu câu trùng lặp (tránh lỗi ",." gây ngắt quãng lâu)
+    t = re.sub(r",\s*([.,!?;:])", r"\1", t)
+    t = re.sub(r"\s+([.,!?;:])", r"\1", t)
+    t = re.sub(r"\s+", " ", t).strip()
     return t
 
 
