@@ -252,25 +252,86 @@ def group_chunks(blocks, max_chars=1400):
     return chunks
 
 
+TECH_PRONUNCIATION = {
+    r"\bAI\b": "ây ai",
+    r"\bAPI\b": "ây pi ai",
+    r"\bRAG\b": "rác",
+    r"\bSEO\b": "ét i ô",
+    r"\bURL\b": "u rờ lờ",
+    r"\bHTML\b": "hát tê mờ lờ",
+    r"\bCSS\b": "xi ét ét",
+    r"\bSQL\b": "ét quy eo",
+    r"\bJDK\b": "giây đi cây",
+    r"\bJVM\b": "giây vi em",
+    r"\bJava\b": "Gia-va",
+    r"\bGitHub\b": "Gít-hắp",
+    r"\bYouTube\b": "Diu-túp",
+    r"\bFacebook\b": "Phây-búc",
+    r"\bTikTok\b": "Tíc-tóc",
+    r"\bInstagram\b": "In-xta-gram",
+}
+
+
+def prepare_text_for_vietnamese_tts(text):
+    t = unicodedata.normalize("NFC", str(text or "")).strip()
+    t = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", t)
+    for pattern, repl in TECH_PRONUNCIATION.items():
+        t = re.sub(pattern, repl, t, flags=re.IGNORECASE)
+    t = re.sub(r"\s+[—–-]\s+", ", ", t)
+    t = re.sub(r"\(([^)]+)\)", r", \1,", t)
+    return t
+
+
+async def synthesize_single_tts(text, out_mp3, rate="+3%", pitch="+0Hz"):
+    clean_text = prepare_text_for_vietnamese_tts(text)
+    if not clean_text:
+        return False
+
+    alt_voice = "vi-VN-NamMinhNeural" if VOICE_NAME == "vi-VN-HoaiMyNeural" else "vi-VN-HoaiMyNeural"
+    for attempt, (voice, wait_sec) in enumerate([(VOICE_NAME, 2), (VOICE_NAME, 4), (alt_voice, 6)], start=1):
+        try:
+            await edge_tts.Communicate(clean_text, voice, rate=rate, pitch=pitch).save(out_mp3)
+            if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 0:
+                return True
+        except Exception as e:
+            print(f"⚠️ Thử lần {attempt} ({voice}) lỗi: {e}")
+            await asyncio.sleep(wait_sec)
+    return False
+
+
 async def synthesize_chunks(title, chunks, tmp_dir):
     os.makedirs(tmp_dir, exist_ok=True)
     audio_files = []
 
-    title_text = title.strip()
-    if title_text and title_text[-1] not in ".!?":
-        title_text += "."
+    intro_text = f"Chào mừng bạn đến với Podcast Tiểu Share. Chủ đề hôm nay: {title.strip().rstrip('.')}."
     title_mp3 = os.path.join(tmp_dir, "part_000_title.mp3")
-    await edge_tts.Communicate(title_text, VOICE_NAME, rate="-8%", pitch="+2Hz").save(title_mp3)
-    audio_files.append(("speech", title_mp3, 0.8))
+    if await synthesize_single_tts(intro_text, title_mp3, rate="+2%", pitch="+1Hz"):
+        audio_files.append(("speech", title_mp3, 0.75))
 
     for idx, (kind, text) in enumerate(chunks, start=1):
+        await asyncio.sleep(0.5)
         out_mp3 = os.path.join(tmp_dir, f"part_{idx:03d}.mp3")
+
         if kind == "heading":
-            await edge_tts.Communicate(text, VOICE_NAME, rate="-9%", pitch="+2Hz").save(out_mp3)
-            audio_files.append(("speech", out_mp3, 0.55))
+            ok = await synthesize_single_tts(text, out_mp3, rate="-1%", pitch="-2Hz")
+            pause = 0.6
+        elif text.strip().endswith("?"):
+            ok = await synthesize_single_tts(text, out_mp3, rate="+4%", pitch="+3Hz")
+            pause = 0.45
         else:
-            await edge_tts.Communicate(text, VOICE_NAME, rate="-4%", pitch="+0Hz").save(out_mp3)
-            audio_files.append(("speech", out_mp3, 0.4))
+            ok = await synthesize_single_tts(text, out_mp3, rate="+3%", pitch="+0Hz")
+            pause = 0.3
+
+        if ok:
+            audio_files.append(("speech", out_mp3, pause))
+
+    outro_text = "Cảm ơn bạn đã lắng nghe Tiểu Share Podcast. Đừng quên theo dõi kênh và để lại bình luận nếu bạn có câu hỏi nhé!"
+    outro_mp3 = os.path.join(tmp_dir, "part_999_outro.mp3")
+    if await synthesize_single_tts(outro_text, outro_mp3, rate="+2%", pitch="+1Hz"):
+        audio_files.append(("speech", outro_mp3, 0.5))
+
+    if not audio_files:
+        raise RuntimeError("Không tạo được đoạn audio nào.")
 
     return audio_files
 
@@ -451,7 +512,7 @@ def main():
         if not blocks:
             raise RuntimeError("Không có nội dung văn bản hợp lệ trong Full_Content.")
 
-        chunks = group_chunks(blocks, max_chars=1400)
+        chunks = group_chunks(blocks, max_chars=450)
         tmp_dir = "tmp_audio"
         audio_items = asyncio.run(synthesize_chunks(title, chunks, tmp_dir))
 
