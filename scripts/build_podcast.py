@@ -26,7 +26,7 @@ CHANNEL_COVER_REL_PATH = "covers/channel-cover.jpg"  # Gom ảnh bìa kênh vào
 PODCAST_TITLE = "Tiểu Share | Podcast Công Nghệ & Kiến Thức"
 PODCAST_AUTHOR = "Tiểu Share"
 PODCAST_EMAIL = "tieushare@gmail.com"  # <-- Điền Gmail thật để nhận mã OTP từ YouTube/Spotify
-PODCAST_DESC = "Podcast chia sẻ kiến thức về Facebook, TikTok, Instagram."
+PODCAST_DESC = "Podcast | Chia sẻ kiến thức về Facebook, TikTok, Instagram, YouTube, công nghệ, lập trình và Java. Cập nhật những tính năng mới, hướng dẫn thực tế và kiến thức dễ hiểu dành cho mọi người. "
 
 VOICE_NAME = "vi-VN-NamMinhNeural"
 MP3_BITRATE = "64k"
