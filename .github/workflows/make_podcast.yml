@@ -40,7 +40,7 @@ jobs:
           echo "=== DUNG LƯỢNG REPO HIỆN TẠI ==="
           du -sh covers/ . || true
           git config user.name "Podcast Automation Bot"
-          git config user.email "bot@pointbookingofficial.com"
+          git config user.email "bot@tieushareofficial.com"
           git add covers/ feed.xml
           if ! git diff --cached --quiet; then
             git commit -m "Update podcast RSS & episode banner"
