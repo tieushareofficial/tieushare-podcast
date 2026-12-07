@@ -252,39 +252,18 @@ def group_chunks(blocks, max_chars=1400):
     return chunks
 
 
-TECH_PRONUNCIATION = {
-    r"\bAI\b": "ây ai",
-    r"\bAPI\b": "ây pi ai",
-    r"\bRAG\b": "rác",
-    r"\bSEO\b": "ét i ô",
-    r"\bURL\b": "u rờ lờ",
-    r"\bHTML\b": "hát tê mờ lờ",
-    r"\bCSS\b": "xi ét ét",
-    r"\bSQL\b": "ét quy eo",
-    r"\bJDK\b": "giây đi cây",
-    r"\bJVM\b": "giây vi em",
-    r"\bJava\b": "Gia-va",
-    r"\bGitHub\b": "Gít-hắp",
-    r"\bYouTube\b": "Diu-túp",
-    r"\bFacebook\b": "Phây-búc",
-    r"\bTikTok\b": "Tíc-tóc",
-    r"\bInstagram\b": "In-xta-gram",
-}
-
-
 def prepare_text_for_vietnamese_tts(text):
     t = unicodedata.normalize("NFC", str(text or "")).strip()
     t = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", t)
 
-    # Bỏ re.IGNORECASE để KHÔNG làm hỏng các từ tiếng Việt như "ai"
-    for pattern, repl in TECH_PRONUNCIATION.items():
-        t = re.sub(pattern, repl, t)
+    # Xử lý ngoặc đơn tự nhiên hơn: "AI Memory (bộ nhớ AI)" -> "AI Memory, bộ nhớ AI,"
+    t = re.sub(r"\s*\(([^)]+)\)", r", \1,", t)
 
+    # Chuẩn hóa dấu gạch ngang và dấu câu dính liền (áp dụng cho cả bài dài)
     t = re.sub(r"\s+[—–-]\s+", ", ", t)
-    t = re.sub(r"\(([^)]+)\)", r", \1,", t)
-    # Xóa dấu câu trùng lặp (tránh lỗi ",." gây ngắt quãng lâu)
-    t = re.sub(r",\s*([.,!?;:])", r"\1", t)
     t = re.sub(r"\s+([.,!?;:])", r"\1", t)
+    t = re.sub(r",\s*([.,!?;:])", r"\1", t)
+    t = re.sub(r"([.,!?;:])([^\s\d])", r"\1 \2", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t
 
