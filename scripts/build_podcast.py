@@ -412,6 +412,59 @@ def upload_mp3_to_github_release(mp3_path, asset_name):
     return download_url
 
 
+def format_show_notes_for_rss(text):
+    """Hàm dùng chung (EN & VI): tự tách dòng, đổi **bold** -> <b>, \n -> <br/> và biến URL thành link bấm được."""
+    if not text:
+        return ""
+    s = text.strip()
+
+    # Nếu chưa có <br/> hoặc <p> thì mới chạy bước tách dòng và in đậm
+    if "<br" not in s.lower() and "<p>" not in s.lower():
+        EMOJI_RE = r"[\U0001F300-\U0001FAFF\u2600-\u27BF][\uFE0F\u200D\U0001F300-\U0001FAFF\u2600-\u27BF]*"
+
+        # 1. Đổi **chữ** thành <b>chữ</b>
+        s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+
+        # 2. Xuống 2 dòng trước các mốc mở đầu phần chính / tài nguyên / CTA
+        for marker in ["What You'll Discover:", "Episode Resources", "Call to Action:", "📌", "🔗"]:
+            s = re.sub(r"[ \t]*(" + re.escape(marker) + r")", r"\n\n\1", s)
+
+        # 3. Quy tắc chung cho MỌI emoji: nếu ngay sau emoji là chữ in đậm <b> -> tự xuống dòng
+        s = re.sub(r"[ \t]*(" + EMOJI_RE + r"[ \t]*<b>)", r"\n\1", s)
+
+        # 4. Trong vùng danh sách: mọi emoji đứng sau dấu kết thúc câu (. ! ? :) -> xuống dòng
+        list_start = max(s.find("What You'll Discover:"), s.find("📌"))
+        if list_start != -1:
+            end_candidates = [idx for idx in [s.find("🔗", list_start), s.find("Episode Resources", list_start)] if idx != -1]
+            list_end = min(end_candidates) if end_candidates else len(s)
+
+            head = s[:list_start]
+            body_list = re.sub(r"([.!?:])[ \t]+(" + EMOJI_RE + r")", r"\1\n\2", s[list_start:list_end])
+            tail = s[list_end:]
+            s = head + body_list + tail
+
+        # 5. Xuống 2 dòng sau URL nếu phía sau còn chữ
+        s = re.sub(r"(https?://\S+?)[ \t]+(?=[^\s#])", r"\1\n\n", s)
+
+        # 6. Xuống 2 dòng trước cụm #Hashtag đầu tiên
+        s = re.sub(r"[ \t]+(#[A-Za-z0-9_]+)", r"\n\n\1", s, count=1)
+
+        s = re.sub(r"\n{3,}", "\n\n", s).strip()
+        s = s.replace("\n", "<br/>\n")
+
+    # 7. Bọc mọi link https://... thành thẻ <a href="..."> để bấm được trên Apple Podcasts / Spotify
+    if "<a " not in s.lower():
+        def _wrap_link(m):
+            raw = m.group(1)
+            clean_url = raw.rstrip(".,;:!?)")
+            trailing = raw[len(clean_url):]
+            return f'<a href="{clean_url}">{clean_url}</a>{trailing}'
+
+        s = re.sub(r'(https?://[^\s<>"\']+)', _wrap_link, s)
+
+    return s
+
+
 def update_podcast_rss(feed_path, episode):
     ITUNES_NS = "http://www.itunes.com/dtds/podcast-1.0.dtd"
     ATOM_NS = "http://www.w3.org/2005/Atom"
@@ -428,6 +481,11 @@ def update_podcast_rss(feed_path, episode):
         img_el = channel.find(f"{{{ITUNES_NS}}}image")
         if img_el is not None:
             img_el.set("href", channel_cover_url)
+            
+        for old_item in channel.findall("item"):
+            desc_el = old_item.find("description")
+            if desc_el is not None and desc_el.text:
+                desc_el.text = format_show_notes_for_rss(desc_el.text)
     else:
         rss = ET.Element("rss", {"version": "2.0"})
         channel = ET.SubElement(rss, "channel")
@@ -456,7 +514,7 @@ def update_podcast_rss(feed_path, episode):
     item = ET.Element("item")
     ET.SubElement(item, "title").text = episode["title"]
     ET.SubElement(item, "link").text = episode["link"] or episode["audio_url"]
-    ET.SubElement(item, "description").text = episode["description"]
+    ET.SubElement(item, "description").text = format_show_notes_for_rss(episode["description"])
     ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = episode["guid"]
     ET.SubElement(item, "pubDate").text = episode["pub_date"]
     ET.SubElement(item, "enclosure", {
