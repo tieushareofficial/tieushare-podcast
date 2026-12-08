@@ -23,10 +23,10 @@ PAGES_BASE_URL = "https://tieushareofficial.github.io/tieushare-podcast"
 CHANNEL_COVER_SOURCE_URL = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLfZK0dbLDS12NsuKorlecXfV4Q3pkmIGSSDwikz51-lfoBjTmKVUx3Q6X7mkcocNK5-M_x9SpQaRkoT8TLscOnDBx1eckUSZVqqXuxLTelx8nSZaAxPDbWqVEQwOdZfvd13yaKWU4mCXk4C32S0_CM5825We9iLunZliFf0v7w9TxjR69V3A3iq8SpTA/w640-h640/tieushare-podcast-banner.png"
 CHANNEL_COVER_REL_PATH = "covers/channel-cover.jpg"  # Gom ảnh bìa kênh vào chung thư mục covers/
 
-PODCAST_TITLE = "Tiểu Share | Podcast Công Nghệ & Kiến Thức"
+PODCAST_TITLE = "Tiểu Share | Làm Chủ Công Nghệ Mỗi Ngày"
 PODCAST_AUTHOR = "Tiểu Share"
 PODCAST_EMAIL = "tieushare@gmail.com"  # <-- Điền Gmail thật để nhận mã OTP từ YouTube/Spotify
-PODCAST_DESC = "Podcast | Chia sẻ kiến thức về Facebook, TikTok, Instagram, YouTube, công nghệ, lập trình và Java. Cập nhật những tính năng mới, hướng dẫn thực tế và kiến thức dễ hiểu dành cho mọi người. "
+PODCAST_DESC = "Tiểu Share chia sẻ kiến thức công nghệ thực tế, dễ hiểu và hữu ích về trí tuệ nhân tạo (AI), Facebook, TikTok, Instagram, YouTube, lập trình Java và các xu hướng công nghệ mới. Khám phá hướng dẫn sử dụng công cụ AI, thủ thuật mạng xã hội, ứng dụng phần mềm, kiến thức lập trình, mẹo công nghệ và những cập nhật tính năng mới. Nội dung được trình bày rõ ràng, dễ tiếp cận, giúp mọi người học hỏi, nâng cao kỹ năng số và ứng dụng công nghệ hiệu quả trong công việc cũng như cuộc sống."
 
 VOICE_NAME = "vi-VN-NamMinhNeural"
 MP3_BITRATE = "64k"
