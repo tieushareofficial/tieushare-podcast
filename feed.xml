@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
   <channel>
-    <title>Tiểu Share | Podcast Công Nghệ &amp; Kiến Thức</title>
+    <title>Tiểu Share | Làm Chủ Công Nghệ Mỗi Ngày</title>
     <link>https://tieushareofficial.github.io/tieushare-podcast</link>
-    <description>Podcast | Chia sẻ kiến thức về Facebook, TikTok, Instagram, YouTube, công nghệ, lập trình và Java. Cập nhật những tính năng mới, hướng dẫn thực tế và kiến thức dễ hiểu dành cho mọi người.</description>
+    <description>Tiểu Share chia sẻ kiến thức công nghệ thực tế, dễ hiểu và hữu ích về trí tuệ nhân tạo (AI), Facebook, TikTok, Instagram, YouTube, lập trình Java và các xu hướng công nghệ mới. Khám phá hướng dẫn sử dụng công cụ AI, thủ thuật mạng xã hội, ứng dụng phần mềm, kiến thức lập trình, mẹo công nghệ và những cập nhật tính năng mới. Nội dung được trình bày rõ ràng, dễ tiếp cận, giúp mọi người học hỏi, nâng cao kỹ năng số và ứng dụng công nghệ hiệu quả trong công việc cũng như cuộc sống.</description>
     <language>vi</language>
     <atom:link href="https://tieushareofficial.github.io/tieushare-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:author>Tiểu Share</itunes:author>
