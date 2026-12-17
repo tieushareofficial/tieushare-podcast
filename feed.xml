@@ -17,6 +17,30 @@
       <itunes:category text="Tech News" />
     </itunes:category>
     <item>
+      <title>MCP Là Gì? Cách MCP Kết Nối AI Agent Với Công Cụ Bên Ngoài</title>
+      <link>https://www.tieushare.com/2026/11/mcp-la-gi-model-context-protocol.html</link>
+      <description>🎧 Chào mừng bạn đến với Tiểu Share! Trong tập podcast hôm nay, chúng ta sẽ cùng khám phá một khái niệm công nghệ đang thu hút sự chú ý trong thế giới AI: MCP (Model Context Protocol). Làm sao để AI Agent có thể kết nối mượt mà với các công cụ, cơ sở dữ liệu và dịch vụ bên ngoài? Hãy cùng tìm hiểu ngay nhé!&lt;br/&gt;
+&lt;br/&gt;
+📌 Những nội dung chính có trong tập này:&lt;br/&gt;
+🔍 MCP là gì?: Khám phá giao thức mở giúp ứng dụng AI giao tiếp và đóng vai trò như cầu nối trung gian với các hệ thống bên ngoài.&lt;br/&gt;
+💡 Giải quyết bài toán tích hợp: Tìm hiểu cách MCP giúp nhà phát triển giảm bớt công sức xây dựng các kết nối riêng lẻ và mở rộng khả năng làm việc của AI.&lt;br/&gt;
+⚙️ Kiến trúc hoạt động: Phân tích 3 thành phần quan trọng bao gồm MCP Host (ứng dụng AI chủ), MCP Client (thành phần kết nối) và MCP Server (máy chủ cung cấp công cụ).&lt;br/&gt;
+✨ Các nhóm chức năng cốt lõi: Khám phá cách các thành phần Tools (công cụ), Resources (nguồn dữ liệu) và Prompts (mẫu hướng dẫn) hỗ trợ AI Agent thực hiện tác vụ thực tế.&lt;br/&gt;
+&lt;br/&gt;
+🔗 Đọc bài viết đầy đủ tại:&lt;br/&gt;
+&lt;a href="https://www.tieushare.com/2026/11/mcp-la-gi-model-context-protocol.html"&gt;https://www.tieushare.com/2026/11/mcp-la-gi-model-context-protocol.html&lt;/a&gt;&lt;br/&gt;
+&lt;br/&gt;
+Cảm ơn bạn đã lắng nghe tập podcast từ Tiểu Share. Nếu bạn thấy nội dung này hữu ích, đừng quên nhấn theo dõi, đánh giá 5 sao và chia sẻ tập này cho bạn bè cùng biết nhé. Hãy để lại ý kiến hoặc câu hỏi của bạn ở phần bình luận để chúng ta cùng thảo luận thêm!&lt;br/&gt;
+&lt;br/&gt;
+#TieuShare #MCP #ModelContextProtocol #AIAgent #CongNghe #LapTrinh #GiaoThucAI #KienThucCongNghe</description>
+      <guid isPermaLink="false">tieushare-audio-5903250066555340038</guid>
+      <pubDate>Thu, 17 Dec 2026 02:05:54 +0000</pubDate>
+      <enclosure url="https://github.com/tieushareofficial/tieushare-podcast/releases/download/podcast-2026/5903250066555340038-mcp-la-gi-cach-mcp-ket-noi-ai-agent-voi-cong-cu-ben-ngoai.mp3" length="8749868" type="audio/mpeg" />
+      <itunes:duration>1094</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://tieushareofficial.github.io/tieushare-podcast/covers/5903250066555340038-mcp-la-gi-cach-mcp-ket-noi-ai-agent-voi-cong-cu-ben-ngoai.jpg" />
+    </item>
+    <item>
       <title>Cách Nhận Biết Điện Thoại Bị Nhiễm Mã Độc: 7 Dấu Hiệu</title>
       <link>https://www.tieushare.com/2026/11/cach-nhan-biet-dien-thoai-bi-nhiem-ma-doc.html</link>
       <description>🎧 Chào mừng bạn đến với Tiểu Share! Điện thoại thông minh đang lưu trữ rất nhiều thông tin quan trọng từ hình ảnh, danh bạ đến tài khoản ngân hàng. Nhưng liệu thiết bị của bạn có đang bị mã độc âm thầm tấn công? Trong tập podcast này, hãy cùng Tiểu Share nhận diện ngay 7 dấu hiệu cảnh báo điện thoại nhiễm mã độc để kịp thời kiểm tra và bảo vệ thiết bị an toàn.&lt;br/&gt;
