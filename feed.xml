@@ -17,6 +17,33 @@
       <itunes:category text="Tech News" />
     </itunes:category>
     <item>
+      <title>REST API Là Gì? Cách Hoạt Động Và Ví Dụ Dễ Hiểu</title>
+      <link>https://www.tieushare.com/2026/12/rest-api-la-gi-cach-hoat-dong-va-vi-du.html</link>
+      <description>🎧 Chào mừng bạn đến với Tiểu Share! Bạn có bao giờ thắc mắc làm thế nào các ứng dụng điện thoại hay website có thể tra cứu thời tiết, tìm kiếm sản phẩm hay gửi nhận tin nhắn gần như ngay lập tức không? &lt;br/&gt;
+&lt;br/&gt;
+💻 Trong tập podcast này, chúng ta sẽ cùng khám phá về REST API – một khái niệm cực kỳ quan trọng trong phát triển phần mềm và công nghệ web. Hãy cùng Tiểu Share tìm hiểu cách thức hoạt động của "cầu nối" dữ liệu này một cách đơn giản và dễ hiểu nhất nhé!&lt;br/&gt;
+&lt;br/&gt;
+🔍 NỘI DUNG CHÍNH TRONG TẬP NÀY:&lt;br/&gt;
+&lt;br/&gt;
+📌 REST API là gì: Khái niệm về API, kiến trúc REST do Roy Fielding giới thiệu và những ví dụ thực tế quen thuộc như ứng dụng thời tiết, website bán hàng.&lt;br/&gt;
+✨ Cách REST API hoạt động: Quy trình trao đổi dữ liệu giữa Client và Server thông qua giao thức HTTP quen thuộc.&lt;br/&gt;
+💡 Các thành phần quan trọng: Tìm hiểu chi tiết về Client, Server, Endpoint, các HTTP Methods (GET, POST, PUT, PATCH, DELETE) và cấu trúc của HTTP Request cùng HTTP Response.&lt;br/&gt;
+🚀 Sử dụng JSON: Khám phá định dạng dữ liệu JSON phổ biến giúp trao đổi thông tin nhanh chóng và dễ đọc giữa các hệ thống.&lt;br/&gt;
+&lt;br/&gt;
+🔗 Đọc bài viết đầy đủ tại:&lt;br/&gt;
+&lt;a href="https://www.tieushare.com/2026/12/rest-api-la-gi-cach-hoat-dong-va-vi-du.html"&gt;https://www.tieushare.com/2026/12/rest-api-la-gi-cach-hoat-dong-va-vi-du.html&lt;/a&gt;&lt;br/&gt;
+&lt;br/&gt;
+❤️ Nếu bạn thấy tập podcast này hữu ích, đừng quên nhấn Follow/Subscribe để không bỏ lỡ những kiến thức công nghệ thú vị từ Tiểu Share. Hãy chia sẻ tập này cho bạn bè và để lại bình luận nếu bạn có bất kỳ câu hỏi nào nhé!&lt;br/&gt;
+&lt;br/&gt;
+#TieuShare #RESTAPI #LapTrinh #CongNghe #HocLapTrinh #WebDevelopment #KienThucCongNghe #PhanMem</description>
+      <guid isPermaLink="false">tieushare-audio-3518820288687638901</guid>
+      <pubDate>Fri, 18 Dec 2026 02:08:27 +0000</pubDate>
+      <enclosure url="https://github.com/tieushareofficial/tieushare-podcast/releases/download/podcast-2026/3518820288687638901-rest-api-la-gi-cach-hoat-ong-va-vi-du-de-hieu.mp3" length="9006764" type="audio/mpeg" />
+      <itunes:duration>1126</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:image href="https://tieushareofficial.github.io/tieushare-podcast/covers/3518820288687638901-rest-api-la-gi-cach-hoat-ong-va-vi-du-de-hieu.jpg" />
+    </item>
+    <item>
       <title>MCP Là Gì? Cách MCP Kết Nối AI Agent Với Công Cụ Bên Ngoài</title>
       <link>https://www.tieushare.com/2026/11/mcp-la-gi-model-context-protocol.html</link>
       <description>🎧 Chào mừng bạn đến với Tiểu Share! Trong tập podcast hôm nay, chúng ta sẽ cùng khám phá một khái niệm công nghệ đang thu hút sự chú ý trong thế giới AI: MCP (Model Context Protocol). Làm sao để AI Agent có thể kết nối mượt mà với các công cụ, cơ sở dữ liệu và dịch vụ bên ngoài? Hãy cùng tìm hiểu ngay nhé!&lt;br/&gt;
